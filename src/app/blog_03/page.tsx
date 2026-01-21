@@ -2,7 +2,7 @@ import BlogThree from "@/components/blogs/blog-three";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-   title: "Blog Three Homy - Real Estate React Next js Template",
+   title: "Blog Three Homy - Real Estate Application",
 };
 const index = () => {
    return (

@@ -2,7 +2,7 @@ import HomeSeven from "@/components/homes/home-seven";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-   title: "Home Seven Homy - Real Estate React Next js Template",
+   title: "Home Seven Homy - Real Estate Application",
 };
 const index = () => {
    return (
