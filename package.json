@@ -2,6 +2,7 @@
   "name": "homy-real-estate",
   "version": "0.1.0",
   "private": true,
+  "description": "A modern Real Estate application built with Next.js",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
