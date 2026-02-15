@@ -1,0 +1,415 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  AGENT
+  ADMIN
+}
+
+enum PropertyStatus {
+  FOR_RENT
+  FOR_SALE
+}
+
+enum PricingTier {
+  FREE
+  GOLD
+  BUSINESS
+}
+
+model User {
+  id          String    @id @default(uuid())
+  name        String    @db.VarChar(100)
+  email       String    @unique @db.VarChar(255)
+  password    String
+  avatar      String?
+  bio         String?   @db.VarChar(500)
+  phone       String?   @db.VarChar(20)
+  role        Role      @default(USER)
+  socialLinks Json?
+  address     String?
+  city        String?
+  country     String?
+  zipCode     String?   @db.VarChar(20)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  properties       Property[]
+  favorites        Favorite[]
+  savedSearches    SavedSearch[]
+  sentMessages     Message[]     @relation("SentMessages")
+  receivedMessages Message[]     @relation("ReceivedMessages")
+  reviews          Review[]
+  propertyReviews  PropertyReview[]
+  comments         Comment[]
+  schedules        Schedule[]
+  blogPosts        BlogPost[]
+  agent            Agent?
+  subscription     Subscription?
+
+  @@index([email])
+}
+
+model Property {
+  id           String         @id @default(uuid())
+  title        String         @db.VarChar(200)
+  description  String?        @db.Text
+  slug         String         @unique
+  status       PropertyStatus
+  type         String         @db.VarChar(50)
+  price        Decimal        @db.Decimal(12, 2)
+  priceText    String?        @db.VarChar(50)
+  sqft         Int
+  bedrooms     Int
+  bathrooms    Int
+  kitchens     Int?
+  parkingLots  Int?
+  garden       Boolean        @default(false)
+  address      String?
+  city         String         @db.VarChar(100)
+  state        String?        @db.VarChar(100)
+  country      String         @default("US") @db.VarChar(100)
+  zipCode      String?        @db.VarChar(20)
+  latitude     Decimal?       @db.Decimal(10, 8)
+  longitude    Decimal?       @db.Decimal(11, 8)
+  videoTourUrl String?
+  featured     Boolean        @default(false)
+  viewCount    Int            @default(0)
+  userId       String
+  categoryId   String
+  agentId      String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category     Category       @relation(fields: [categoryId], references: [id])
+  agent        Agent?         @relation(fields: [agentId], references: [id])
+  images          PropertyImage[]
+  floorPlans      FloorPlan[]
+  nearbyPlaces    NearbyPlace[]
+  amenities       PropertyAmenity[]
+  favorites       Favorite[]
+  schedules       Schedule[]
+  views           PropertyView[]
+  messages        Message[]
+  propertyReviews PropertyReview[]
+
+  @@index([city])
+  @@index([status])
+  @@index([price])
+  @@index([categoryId])
+  @@index([userId])
+  @@index([slug])
+}
+
+model PropertyImage {
+  id         String   @id @default(uuid())
+  url        String
+  publicId   String
+  alt        String?
+  order      Int      @default(0)
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model FloorPlan {
+  id         String   @id @default(uuid())
+  title      String?
+  url        String
+  publicId   String
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model NearbyPlace {
+  id         String @id @default(uuid())
+  name       String
+  type       String @db.VarChar(50)
+  distance   String? @db.VarChar(50)
+  propertyId String
+
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id        String     @id @default(uuid())
+  name      String     @unique @db.VarChar(100)
+  slug      String     @unique
+  icon      String?
+  createdAt DateTime   @default(now())
+
+  properties Property[]
+}
+
+model Amenity {
+  id        String            @id @default(uuid())
+  name      String            @unique @db.VarChar(100)
+  icon      String?
+  createdAt DateTime          @default(now())
+
+  properties PropertyAmenity[]
+}
+
+model PropertyAmenity {
+  propertyId String
+  amenityId  String
+
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  amenity    Amenity  @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+
+  @@id([propertyId, amenityId])
+}
+
+model Agent {
+  id              String    @id @default(uuid())
+  userId          String    @unique
+  agencyId        String?
+  specializations String[]
+  licenseNumber   String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agency     Agency?    @relation(fields: [agencyId], references: [id])
+  properties Property[]
+}
+
+model Agency {
+  id            String   @id @default(uuid())
+  name          String   @db.VarChar(200)
+  slug          String   @unique
+  description   String?  @db.Text
+  logo          String?
+  phone         String?  @db.VarChar(20)
+  email         String?  @db.VarChar(255)
+  website       String?
+  address       String?
+  city          String?  @db.VarChar(100)
+  country       String?  @db.VarChar(100)
+  averageRating Decimal  @default(0) @db.Decimal(3, 2)
+  reviewCount   Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  agents  Agent[]
+  reviews Review[]
+
+  @@index([slug])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  rating    Int
+  title     String?  @db.VarChar(200)
+  comment   String   @db.VarChar(1000)
+  userId    String
+  agencyId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agency Agency @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, agencyId])
+}
+
+model Favorite {
+  id         String   @id @default(uuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+}
+
+model SavedSearch {
+  id        String   @id @default(uuid())
+  name      String   @db.VarChar(100)
+  filters   Json
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id          String   @id @default(uuid())
+  subject     String   @db.VarChar(200)
+  body        String   @db.Text
+  isRead      Boolean  @default(false)
+  isImportant Boolean  @default(false)
+  isDeleted   Boolean  @default(false)
+  senderId    String
+  receiverId  String
+  propertyId  String?
+  createdAt   DateTime @default(now())
+
+  sender   User      @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User      @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
+  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+}
+
+model BlogPost {
+  id          String    @id @default(uuid())
+  title       String    @db.VarChar(300)
+  slug        String    @unique
+  content     String    @db.Text
+  excerpt     String?   @db.VarChar(500)
+  coverImage  String?
+  readingTime Int?
+  published   Boolean   @default(false)
+  authorId    String
+  categoryId  String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  author   User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  category BlogCategory? @relation(fields: [categoryId], references: [id])
+  tags     BlogPostTag[]
+  comments Comment[]
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([authorId])
+}
+
+model BlogCategory {
+  id        String     @id @default(uuid())
+  name      String     @unique @db.VarChar(100)
+  slug      String     @unique
+  createdAt DateTime   @default(now())
+
+  posts BlogPost[]
+}
+
+model BlogTag {
+  id        String        @id @default(uuid())
+  name      String        @unique @db.VarChar(100)
+  slug      String        @unique
+  createdAt DateTime      @default(now())
+
+  posts BlogPostTag[]
+}
+
+model BlogPostTag {
+  postId String
+  tagId  String
+
+  post BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag  BlogTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String   @db.VarChar(2000)
+  authorId  String
+  postId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  post   BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+model Schedule {
+  id         String   @id @default(uuid())
+  date       DateTime
+  time       String   @db.VarChar(10)
+  name       String   @db.VarChar(100)
+  email      String   @db.VarChar(255)
+  phone      String?  @db.VarChar(20)
+  message    String?  @db.Text
+  userId     String?
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model PricingPlan {
+  id            String         @id @default(uuid())
+  name          String         @db.VarChar(100)
+  price         Decimal        @db.Decimal(10, 2)
+  description   String?        @db.Text
+  features      Json
+  tier          PricingTier
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  subscriptions Subscription[]
+}
+
+model Service {
+  id          String   @id @default(uuid())
+  title       String   @db.VarChar(200)
+  slug        String   @unique
+  description String   @db.Text
+  icon        String?
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PropertyView {
+  id         String   @id @default(uuid())
+  propertyId String
+  viewedAt   DateTime @default(now())
+  ipAddress  String?  @db.VarChar(45)
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+  @@index([viewedAt])
+}
+
+model PropertyReview {
+  id         String   @id @default(uuid())
+  rating     Int
+  title      String?  @db.VarChar(200)
+  comment    String   @db.VarChar(2000)
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([propertyId])
+}
+
+model Subscription {
+  id            String      @id @default(uuid())
+  userId        String      @unique
+  pricingPlanId String
+  status        String      @default("active") @db.VarChar(20)
+  startDate     DateTime    @default(now())
+  endDate       DateTime?
+  cancelledAt   DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pricingPlan PricingPlan @relation(fields: [pricingPlanId], references: [id])
+}

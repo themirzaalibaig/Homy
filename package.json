@@ -9,14 +9,21 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@auth/prisma-adapter": "^1.6.0",
     "@emailjs/browser": "^4.1.0",
     "@fancyapps/ui": "^5.0.33",
     "@hookform/resolvers": "^3.3.2",
     "@popperjs/core": "^2.11.8",
+    "@prisma/client": "^5.22.0",
     "@reduxjs/toolkit": "^2.0.1",
+    "bcrypt": "^6.0.0",
     "bootstrap": "^5.3.2",
+    "cloudinary": "^2.9.0",
     "isotope-layout": "^3.0.6",
+    "jsonwebtoken": "^9.0.3",
     "next": "14.0.4",
+    "next-auth": "^4.24.13",
+    "prisma": "^5.22.0",
     "react": "^18",
     "react-18-image-lightbox": "^5.1.4",
     "react-chartjs-2": "^5.2.0",
@@ -35,9 +42,23 @@
     "sass": "^1.69.5",
     "slick-carousel": "^1.8.1",
     "wowjs": "^1.1.3",
-    "yup": "^1.3.3"
+    "yup": "^1.3.3",
+    "zod": "^4.3.6"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "prisma",
+      "@prisma/engines",
+      "@prisma/client",
+      "bcrypt"
+    ]
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
@@ -45,6 +66,7 @@
     "@types/react-slick": "^0.23.12",
     "eslint": "^8",
     "eslint-config-next": "14.0.4",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }
