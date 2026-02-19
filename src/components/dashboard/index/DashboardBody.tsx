@@ -1,54 +1,26 @@
 "use client"
-import Image, { StaticImageData } from "next/image"
+import Image from "next/image"
 import NiceSelect from "@/ui/NiceSelect"
 import RecentMessage from "./RecentMessage"
 import DashboardHeaderTwo from "@/layouts/headers/dashboard/DashboardHeaderTwo"
+import DashboardChart from "./DashboardChart"
+import { useDashboardStats } from "@/app/dashboard/dashboard-index/hooks/useDashboardStats"
 
 import icon_1 from "@/assets/images/dashboard/icon/icon_12.svg"
 import icon_2 from "@/assets/images/dashboard/icon/icon_13.svg"
 import icon_3 from "@/assets/images/dashboard/icon/icon_14.svg"
 import icon_4 from "@/assets/images/dashboard/icon/icon_15.svg"
-import DashboardChart from "./DashboardChart"
-
-interface DataType {
-   id: number;
-   icon: StaticImageData;
-   title: string;
-   value: string;
-   class_name?: string;
-}
-
-const dashboard_card_data: DataType[] = [
-   {
-      id: 1,
-      icon: icon_1,
-      title: "All Properties",
-      value: "1.7k+",
-      class_name: "skew-none",
-   },
-   {
-      id: 2,
-      icon: icon_2,
-      title: "Total Pending",
-      value: "03",
-   },
-   {
-      id: 3,
-      icon: icon_3,
-      title: "Total Views",
-      value: "4.8k",
-   },
-   {
-      id: 4,
-      icon: icon_4,
-      title: "Total Favourites",
-      value: "07",
-   },
-]
 
 const DashboardBody = () => {
-
+   const { stats, isLoading } = useDashboardStats();
    const selectHandler = (e: any) => { };
+
+   const cards = [
+      { id: 1, icon: icon_1, title: "All Properties", value: isLoading ? '—' : String(stats?.totalProperties ?? 0), class_name: "skew-none" },
+      { id: 2, icon: icon_2, title: "Total Pending", value: isLoading ? '—' : String(stats?.pendingProperties ?? 0) },
+      { id: 3, icon: icon_3, title: "Total Views", value: isLoading ? '—' : String(stats?.totalViews ?? 0) },
+      { id: 4, icon: icon_4, title: "Total Favourites", value: isLoading ? '—' : String(stats?.totalFavorites ?? 0) },
+   ];
 
    return (
       <div className="dashboard-body">
@@ -58,9 +30,9 @@ const DashboardBody = () => {
             <h2 className="main-title d-block d-lg-none">Dashboard</h2>
             <div className="bg-white border-20">
                <div className="row">
-                  {dashboard_card_data.map((item) => (
+                  {cards.map((item) => (
                      <div key={item.id} className="col-lg-3 col-6">
-                        <div className={`dash-card-one bg-white border-30 position-relative mb-15 ${item.class_name}`}>
+                        <div className={`dash-card-one bg-white border-30 position-relative mb-15 ${item.class_name ?? ''}`}>
                            <div className="d-sm-flex align-items-center justify-content-between">
                               <div className="icon rounded-circle d-flex align-items-center justify-content-center order-sm-1"><Image src={item.icon} alt="" className="lazy-img" /></div>
                               <div className="order-sm-0">
@@ -104,7 +76,7 @@ const DashboardBody = () => {
                <div className="col-xl-5 col-lg-6 d-flex">
                   <div className="recent-job-tab bg-white border-20 mt-30 plr w-100">
                      <h5 className="dash-title-two">Recent Message</h5>
-                     <RecentMessage/>
+                     <RecentMessage />
                   </div>
                </div>
             </div>

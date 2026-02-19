@@ -2,6 +2,7 @@
 import "../styles/index.scss";
 import { Provider } from "react-redux";
 import store from "@/redux/store";
+import { QueryProvider } from "@/providers/QueryProvider";
 
 export default function RootLayout({
   children,
@@ -37,9 +38,11 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning={true}>
         <div className="main-page-wrapper">
-          <Provider store={store}>
-            {children}
-          </Provider>
+          <QueryProvider>
+            <Provider store={store}>
+              {children}
+            </Provider>
+          </QueryProvider>
         </div>
       </body>
     </html>

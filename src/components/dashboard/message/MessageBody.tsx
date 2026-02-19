@@ -1,16 +1,27 @@
 "use client"
 import DashboardHeaderTwo from "@/layouts/headers/dashboard/DashboardHeaderTwo"
 import MailOffcanvas from "./MailOffcanvas"
+import EmailReadPanel from "./EmailReadPanel"
 import Link from "next/link"
 import Image from "next/image"
-import EmailReadPanel from "./EmailReadPanel"
-import OpenEmail from "./OpenEmail"
+import { useState } from "react"
+import { useMessages } from "@/app/dashboard/message/hooks/useMessages"
 
 import icon_1 from "@/assets/images/dashboard/icon/icon_26.svg"
 import icon_2 from "@/assets/images/dashboard/icon/icon_27.svg"
 import icon_3 from "@/assets/images/dashboard/icon/icon_43.svg"
 
 const MessageBody = () => {
+   const { messages, isLoading, isError, folder, setFolder, updateMessage, deleteMessage } = useMessages()
+   const [selected, setSelected] = useState<any>(null)
+
+   const folders = [
+      { key: 'inbox', label: 'Inbox' },
+      { key: 'sent', label: 'Sent' },
+      { key: 'important', label: 'Important' },
+      { key: 'trash', label: 'Trash' },
+   ] as const
+
    return (
       <div className="dashboard-body">
          <div className="position-relative">
@@ -26,13 +37,11 @@ const MessageBody = () => {
                </div>
                <div className="col-lg-8">
                   <div className="message-pagination ps-lg-4 ps-xxl-5 d-flex align-items-center justify-content-between md-mt-40">
-                     <Link href="#" className="prev-msg"><Image src={icon_1} data-src="ima" alt="" className="lazy-img" /></Link>
+                     <Link href="#" className="prev-msg"><Image src={icon_1} alt="" className="lazy-img" /></Link>
                      <div className="d-flex align-items-center">
-                        <Link href="#"><i className="bi bi-chevron-left"></i></Link>
-                        <span>1-5 of 120</span>
-                        <Link href="#"><i className="bi bi-chevron-right"></i></Link>
+                        <span className="fs-16 color-dark fw-500 text-capitalize">{folder}</span>
                      </div>
-                     <Link href="#" className="next-msg"><Image src={icon_2} data-src="images/icon/icon_27.svg" alt="" className="lazy-img" /></Link>
+                     <Link href="#" className="next-msg"><Image src={icon_2} alt="" className="lazy-img" /></Link>
                   </div>
                </div>
             </div>
@@ -44,16 +53,22 @@ const MessageBody = () => {
                         <div className="message-sidebar pt-20">
                            <div className="ps-3 pe-3 ps-xxl-4 pe-xxl-4">
                               <div className="d-flex align-items-center justify-content-between">
-                                 <div className="page-title fw-500">Inbox</div>
+                                 <div className="page-title fw-500 text-capitalize">{folder}</div>
                                  <div className="action-dots float-end">
                                     <button className="action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                        <span></span>
                                     </button>
                                     <ul className="dropdown-menu dropdown-menu-end">
-                                       <li><Link className="dropdown-item" href="#">Sent</Link></li>
-                                       <li><Link className="dropdown-item" href="#">Important</Link></li>
-                                       <li><Link className="dropdown-item" href="#">Draft</Link></li>
-                                       <li><Link className="dropdown-item" href="#">Trash</Link></li>
+                                       {folders.map((f) => (
+                                          <li key={f.key}>
+                                             <button
+                                                className="dropdown-item"
+                                                onClick={() => setFolder(f.key)}
+                                             >
+                                                {f.label}
+                                             </button>
+                                          </li>
+                                       ))}
                                     </ul>
                                  </div>
                               </div>
@@ -66,14 +81,68 @@ const MessageBody = () => {
                                  <button className="filter_btn active">All</button>
                                  <button className="filter_btn"><span style={{ background: "#FF4545" }}></span> Read</button>
                                  <button className="filter_btn"><span style={{ background: "#3BDA84" }}></span> Unread</button>
-                                 <button className="filter_btn"><span style={{ background: "#50C0FF" }}></span> Primary</button>
                               </div>
                            </div>
-                           <EmailReadPanel />
+                           {isLoading && <p className="text-center p-3">Loading...</p>}
+                           {isError && <p className="text-center p-3 text-danger">Failed to load.</p>}
+                           {!isLoading && !isError && (
+                              <EmailReadPanel
+                                 messages={messages}
+                                 folder={folder}
+                                 selectedId={selected?.id}
+                                 onSelect={setSelected}
+                              />
+                           )}
                         </div>
                      </div>
 
-                     <OpenEmail />
+                     <div className="col-lg-8">
+                        {selected ? (
+                           <div className="open-email-container pb-40">
+                              <div className="email-header divider d-flex justify-content-between ps-4 pe-4 ps-xxl-5 pe-xxl-5">
+                                 <div className="sender-info d-flex align-items-center">
+                                    {selected.sender.avatar ? (
+                                       <img src={selected.sender.avatar} alt={selected.sender.name} className="lazy-img logo rounded-circle" style={{ width: '48px', height: '48px', objectFit: 'cover' }} />
+                                    ) : (
+                                       <div className="rounded-circle d-flex align-items-center justify-content-center bg-secondary" style={{ width: '48px', height: '48px' }}>
+                                          <i className="fa-regular fa-user text-white"></i>
+                                       </div>
+                                    )}
+                                    <div className="ps-3">
+                                       <div className="sender-name">{folder === 'sent' ? selected.recipient.name : selected.sender.name}</div>
+                                    </div>
+                                 </div>
+                                 <div className="email-info">
+                                    <div className="time">{new Date(selected.sentAt).toLocaleString()}</div>
+                                    <div className="d-flex align-items-center justify-content-end">
+                                       <button
+                                          className="delete-email"
+                                          onClick={() => { deleteMessage(selected.id); setSelected(null) }}
+                                       >
+                                          <i className="fa-regular fa-trash"></i>
+                                       </button>
+                                       <button
+                                          className="reply-email ms-3 me-3"
+                                          onClick={() => updateMessage(selected.id, { isImportant: !selected.isImportant })}
+                                       >
+                                          <i className={`fa-${selected.isImportant ? 'solid' : 'regular'} fa-star`}></i>
+                                       </button>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div className="email-body divider">
+                                 <div className="ps-4 pe-4 ps-xxl-5 pe-xxl-5">
+                                    <h2>{selected.subject}</h2>
+                                    <p>{selected.body}</p>
+                                 </div>
+                              </div>
+                           </div>
+                        ) : (
+                           <div className="d-flex align-items-center justify-content-center h-100 p-40">
+                              <p className="color-light-2">Select a message to read</p>
+                           </div>
+                        )}
+                     </div>
                   </div>
                </div>
             </div>

@@ -1,13 +1,18 @@
 import { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { requireAdmin } from '@/lib/auth-admin';
 import {
+  successResponse,
   paginatedResponse,
   validationErrorResponse,
   withErrorHandler,
   buildPaginationMeta,
   parseZodError,
 } from '@/lib/api-response';
+import { HttpStatusCode } from '@/types/api';
 import { blogQuerySchema } from '@/lib/validation/blog';
+import { generateSlug } from '@/lib/validation/common';
+import { z } from 'zod';
 
 export const GET = (request: NextRequest) =>
   withErrorHandler(async () => {
@@ -51,4 +56,46 @@ export const GET = (request: NextRequest) =>
       buildPaginationMeta(page, limit, totalItems),
       'Blog posts retrieved successfully'
     );
+  });
+
+const createPostSchema = z.object({
+  title: z.string().min(1).max(300),
+  content: z.string().min(1),
+  excerpt: z.string().max(500).optional(),
+  coverImage: z.string().optional(),
+  published: z.boolean().default(false),
+  categoryId: z.string().uuid().optional(),
+  tagIds: z.array(z.string().uuid()).optional(),
+});
+
+export const POST = (request: NextRequest) =>
+  withErrorHandler(async () => {
+    const { user, error } = await requireAdmin(request);
+    if (error) return error;
+
+    const body = await request.json();
+    const result = createPostSchema.safeParse(body);
+    if (!result.success) {
+      return validationErrorResponse(result.error.issues.map((e) => ({ field: String(e.path[0]), message: e.message })));
+    }
+
+    const { tagIds, ...postData } = result.data;
+    const slug = generateSlug(postData.title) + '-' + Date.now();
+
+    const post = await prisma.blogPost.create({
+      data: {
+        ...postData,
+        slug,
+        authorId: user!.id,
+        tags: tagIds?.length
+          ? { createMany: { data: tagIds.map((tagId) => ({ tagId })) } }
+          : undefined,
+      },
+      include: {
+        author: { select: { id: true, name: true } },
+        tags: { include: { tag: true } },
+      },
+    });
+
+    return successResponse(post, 'Blog post created', HttpStatusCode.CREATED);
   });
