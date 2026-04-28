@@ -26,14 +26,14 @@ interface AgentDetail {
 }
 
 export const useAgentDetail = (id: string) => {
-  const { data, isLoading, isError } = useApi<ApiResponse<AgentDetail>>(
+  const { data, isLoading, isError } = useApi<AgentDetail>(
     queryKeys.agent(id),
     `/api/v1/agents/${id}`,
     { enabled: Boolean(id) },
   )
 
   return {
-    agent: data?.data,
+    agent: data,
     isLoading,
     isError,
     notFound: isError,

@@ -15,7 +15,7 @@ export const useAccountSettings = () => {
     { enabled: true, silent: true },
   )
 
-  const userId = (meData as any)?.data?.id
+  const userId = (meData as { id?: string } | undefined)?.id
 
   const { put, isPending, validationErrors } = useApi(
     ['account-settings', 'password'],

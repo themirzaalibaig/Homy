@@ -1,7 +1,9 @@
 import axios from 'axios'
 
+// Paths passed to this client must be absolute from the site root (e.g. `/api/v1/...`).
+// Do not set baseURL to `/api/v1` here: axios would merge `/api/v1` + `/api/v1/foo`
+// into `/api/v1/api/v1/foo` and every API call would 404.
 export const api = axios.create({
-  baseURL: '/api/v1',
   headers: { 'Content-Type': 'application/json' },
 })
 

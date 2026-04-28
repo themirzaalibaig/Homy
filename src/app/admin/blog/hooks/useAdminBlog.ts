@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useApi } from '@/hooks/useApi'
 import { queryKeys } from '@/hooks/queryKeys'
-import type { ApiResponse, PaginationMeta } from '@/types/api'
+import type { PaginationMeta } from '@/types/api'
 
 interface BlogPost {
   id: string
@@ -19,13 +19,13 @@ interface BlogPost {
 export const useAdminBlog = () => {
   const [params, setParams] = useState({ page: 1, limit: 20 })
 
-  const { data, meta, isLoading, isError, post, put, del, invalidate } = useApi<ApiResponse<BlogPost[]>>(
+  const { data, meta, isLoading, isError, post, put, del, invalidate } = useApi<BlogPost[]>(
     queryKeys.blogPosts(params as Record<string, unknown>),
     `/api/v1/blog/posts?page=${params.page}&limit=${params.limit}`,
     { enabled: true, silent: true },
   )
 
-  const { data: categoriesData } = useApi<{ data: Array<{ id: string; name: string; slug: string }> }>(
+  const { data: categoriesData } = useApi<Array<{ id: string; name: string; slug: string }>>(
     queryKeys.blogCategories(),
     '/api/v1/blog/categories',
     { enabled: true, silent: true },
@@ -55,9 +55,9 @@ export const useAdminBlog = () => {
   }
 
   return {
-    posts: data?.data ?? [],
+    posts: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
-    categories: categoriesData?.data ?? [],
+    categories: categoriesData ?? [],
     isLoading,
     isError,
     createPost,

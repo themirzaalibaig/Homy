@@ -32,7 +32,7 @@ export const useAdminReviews = () => {
     isLoading: reviewsLoading,
     del: delReview,
     invalidate: invalidateReviews,
-  } = useApi<ApiResponse<AdminReview[]>>(
+  } = useApi<AdminReview[]>(
     queryKeys.adminReviews(reviewParams as Record<string, unknown>),
     `/api/v1/admin/reviews?page=${reviewParams.page}&limit=${reviewParams.limit}`,
     { enabled: true, silent: true },
@@ -44,7 +44,7 @@ export const useAdminReviews = () => {
     isLoading: commentsLoading,
     del: delComment,
     invalidate: invalidateComments,
-  } = useApi<ApiResponse<AdminComment[]>>(
+  } = useApi<AdminComment[]>(
     queryKeys.adminComments(commentParams as Record<string, unknown>),
     `/api/v1/admin/comments?page=${commentParams.page}&limit=${commentParams.limit}`,
     { enabled: true, silent: true },
@@ -61,9 +61,9 @@ export const useAdminReviews = () => {
   }
 
   return {
-    reviews: reviewsData?.data ?? [],
+    reviews: reviewsData ?? [],
     reviewsPagination: reviewsMeta?.pagination as PaginationMeta | undefined,
-    comments: commentsData?.data ?? [],
+    comments: commentsData ?? [],
     commentsPagination: commentsMeta?.pagination as PaginationMeta | undefined,
     isLoading: reviewsLoading || commentsLoading,
     deleteReview,

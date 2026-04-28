@@ -84,35 +84,35 @@ interface PropertyListItem {
 
 export const usePropertyDetail = (slug: string) => {
   // Main property fetch by slug
-  const propertyQuery = useApi<ApiResponse<PropertyDetail>>(
+  const propertyQuery = useApi<PropertyDetail>(
     queryKeys.propertyBySlug(slug),
     `/api/v1/properties/slug/${slug}`,
     { enabled: Boolean(slug) },
   )
 
-  const propertyId = propertyQuery.data?.data?.id
+  const propertyId = propertyQuery.data?.id
 
   // Similar properties — only fetch once we have the property ID
-  const similarQuery = useApi<ApiResponse<PropertyListItem[]>>(
+  const similarQuery = useApi<PropertyListItem[]>(
     queryKeys.similarProperties(propertyId ?? ''),
     `/api/v1/properties/${propertyId}/similar`,
     { enabled: Boolean(propertyId) },
   )
 
   // First page of reviews
-  const reviewsQuery = useApi<ApiResponse<PropertyReview[]>>(
+  const reviewsQuery = useApi<PropertyReview[]>(
     queryKeys.propertyReviews(propertyId ?? ''),
     `/api/v1/properties/${propertyId}/reviews`,
     { enabled: Boolean(propertyId) },
   )
 
   return {
-    property: propertyQuery.data?.data,
+    property: propertyQuery.data,
     isLoading: propertyQuery.isLoading,
     isError: propertyQuery.isError,
     notFound: propertyQuery.isError,
-    similarProperties: similarQuery.data?.data ?? [],
-    reviews: reviewsQuery.data?.data ?? [],
+    similarProperties: similarQuery.data ?? [],
+    reviews: reviewsQuery.data ?? [],
     reviewsPagination: reviewsQuery.meta?.pagination,
   }
 }

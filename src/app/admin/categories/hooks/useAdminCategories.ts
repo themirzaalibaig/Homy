@@ -11,7 +11,7 @@ interface Category {
 }
 
 export const useAdminCategories = () => {
-  const { data, isLoading, isError, post, put, del, invalidate } = useApi<{ data: Category[] }>(
+  const { data, isLoading, isError, post, put, del, invalidate } = useApi<Category[]>(
     queryKeys.categories(),
     '/api/v1/categories',
     { enabled: true, silent: true },
@@ -33,7 +33,7 @@ export const useAdminCategories = () => {
   }
 
   return {
-    categories: data?.data ?? [],
+    categories: data ?? [],
     isLoading,
     isError,
     createCategory,

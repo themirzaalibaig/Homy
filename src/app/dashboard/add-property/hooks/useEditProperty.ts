@@ -17,7 +17,7 @@ interface PropertyDetail {
 export const useEditProperty = (id: string) => {
   const [isUploading, setIsUploading] = useState(false)
 
-  const { data, isLoading, put, isPending, validationErrors, invalidate } = useApi<ApiResponse<PropertyDetail>>(
+  const { data, isLoading, put, isPending, validationErrors, invalidate } = useApi<PropertyDetail>(
     queryKeys.property(id),
     `/api/v1/properties/${id}`,
     { enabled: Boolean(id), silent: false },
@@ -30,7 +30,7 @@ export const useEditProperty = (id: string) => {
   }
 
   return {
-    property: data?.data,
+    property: data,
     submitEdit,
     isLoading,
     isSubmitting: isPending,

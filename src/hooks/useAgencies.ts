@@ -22,14 +22,14 @@ interface Agency {
 export const useAgencies = () => {
   const [params, setParams] = useState({ page: 1, limit: 12 })
 
-  const { data, meta, isLoading, isError } = useApi<ApiResponse<Agency[]>>(
+  const { data, meta, isLoading, isError } = useApi<Agency[]>(
     queryKeys.agencies(params as Record<string, unknown>),
     `/api/v1/agencies?page=${params.page}&limit=${params.limit}`,
     { enabled: true },
   )
 
   return {
-    agencies: data?.data ?? [],
+    agencies: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

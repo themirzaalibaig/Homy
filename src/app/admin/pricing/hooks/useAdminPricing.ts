@@ -13,7 +13,7 @@ interface PricingPlan {
 }
 
 export const useAdminPricing = () => {
-  const { data, isLoading, isError, put, isPending, invalidate } = useApi<{ data: PricingPlan[] }>(
+  const { data, isLoading, isError, put, isPending, invalidate } = useApi<PricingPlan[]>(
     queryKeys.pricing(),
     '/api/v1/pricing',
     { enabled: true, silent: true },
@@ -28,7 +28,7 @@ export const useAdminPricing = () => {
   }
 
   return {
-    plans: data?.data ?? [],
+    plans: data ?? [],
     isLoading,
     isError,
     updatePlan,

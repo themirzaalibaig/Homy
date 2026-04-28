@@ -25,7 +25,7 @@ export const usePropertyReviews = (
 ) => {
   const url = `/api/v1/properties/${propertyId}/reviews`
 
-  const listApi = useApi<ApiResponse<PropertyReview[]>>(
+  const listApi = useApi<PropertyReview[]>(
     queryKeys.propertyReviews(propertyId, { page: initialPage, sort }),
     url,
     { enabled: Boolean(propertyId) },
@@ -44,7 +44,7 @@ export const usePropertyReviews = (
   )
 
   return {
-    reviews: listApi.data?.data ?? [],
+    reviews: listApi.data ?? [],
     pagination: listApi.meta?.pagination as PaginationMeta | undefined,
     isLoading: listApi.isLoading,
     submitReview: submitApi.mutate,

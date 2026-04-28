@@ -25,7 +25,7 @@ export const useAdminProperties = () => {
     (params.search ? `&search=${encodeURIComponent(params.search)}` : '') +
     (params.status ? `&status=${params.status}` : '')
 
-  const { data, meta, isLoading, isError, put, invalidate } = useApi<ApiResponse<AdminProperty[]>>(
+  const { data, meta, isLoading, isError, put, invalidate } = useApi<AdminProperty[]>(
     queryKeys.adminProperties(params as Record<string, unknown>),
     url,
     { enabled: true, silent: true },
@@ -37,7 +37,7 @@ export const useAdminProperties = () => {
   }
 
   return {
-    properties: data?.data ?? [],
+    properties: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

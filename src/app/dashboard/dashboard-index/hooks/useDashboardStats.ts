@@ -13,14 +13,14 @@ interface DashboardStats {
 }
 
 export const useDashboardStats = () => {
-  const { data, isLoading, isError } = useApi<ApiResponse<DashboardStats>>(
+  const { data, isLoading, isError } = useApi<DashboardStats>(
     queryKeys.dashboardStats(),
     '/api/v1/dashboard/stats',
     { enabled: true },
   )
 
   return {
-    stats: data?.data,
+    stats: data,
     isLoading,
     isError,
   }

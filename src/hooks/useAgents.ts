@@ -22,14 +22,14 @@ interface AgentProfile {
 export const useAgents = () => {
   const [params, setParams] = useState({ page: 1, limit: 12 })
 
-  const { data, meta, isLoading, isError } = useApi<ApiResponse<AgentProfile[]>>(
+  const { data, meta, isLoading, isError } = useApi<AgentProfile[]>(
     queryKeys.agents(params as Record<string, unknown>),
     `/api/v1/agents?page=${params.page}&limit=${params.limit}`,
     { enabled: true },
   )
 
   return {
-    agents: data?.data ?? [],
+    agents: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

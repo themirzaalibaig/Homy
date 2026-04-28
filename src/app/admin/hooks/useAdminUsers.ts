@@ -21,7 +21,7 @@ export const useAdminUsers = () => {
     (params.search ? `&search=${encodeURIComponent(params.search)}` : '') +
     (params.role ? `&role=${params.role}` : '')
 
-  const { data, meta, isLoading, isError, put, invalidate } = useApi<ApiResponse<AdminUser[]>>(
+  const { data, meta, isLoading, isError, put, invalidate } = useApi<AdminUser[]>(
     queryKeys.adminUsers(params as Record<string, unknown>),
     url,
     { enabled: true, silent: true },
@@ -33,7 +33,7 @@ export const useAdminUsers = () => {
   }
 
   return {
-    users: data?.data ?? [],
+    users: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

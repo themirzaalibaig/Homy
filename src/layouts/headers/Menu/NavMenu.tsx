@@ -36,9 +36,12 @@ const NavMenu = () => {
                 <Link className="nav-link" href="/dashboard/dashboard-index" target="_blank">Dashboard</Link>
             </li>
             {menu_data.map((menu: any) => (
-                <li key={menu.id} className={`nav-item dropdown ${menu.class_name}`}>
-                    <Link href={menu.link} className={`nav-link dropdown-toggle ${pathname === menu.link ? 'active' : ''}
-                     ${navTitle === menu.title ? "show" : ""}`} onClick={() => openMobileMenu(menu.title)}>
+                <li key={menu.id} className={`nav-item ${menu.has_dropdown ? `dropdown ${menu.class_name ?? ''}` : ''}`}>
+                    <Link
+                        href={menu.link}
+                        className={`nav-link ${menu.has_dropdown ? `dropdown-toggle ${navTitle === menu.title ? "show" : ""}` : ""} ${pathname === menu.link || (menu.link !== "#" && pathname?.startsWith(menu.link) && menu.link.length > 1) ? "active" : ""}`}
+                        onClick={menu.has_dropdown ? () => openMobileMenu(menu.title) : undefined}
+                    >
                         {menu.title}
                     </Link>
                     {menu.has_dropdown && (

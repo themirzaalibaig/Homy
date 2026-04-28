@@ -22,7 +22,7 @@ interface FavoriteProperty {
 export const useFavourites = () => {
   const [params, setParams] = useState({ page: 1, limit: 10 })
 
-  const { data, meta, isLoading, isError, post, del, invalidate } = useApi<ApiResponse<FavoriteProperty[]>>(
+  const { data, meta, isLoading, isError, post, del, invalidate } = useApi<FavoriteProperty[]>(
     queryKeys.favorites(params as Record<string, unknown>),
     `/api/v1/favorites?page=${params.page}&limit=${params.limit}`,
     { enabled: true, silent: true },
@@ -39,7 +39,7 @@ export const useFavourites = () => {
   }
 
   return {
-    favorites: data?.data ?? [],
+    favorites: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

@@ -22,7 +22,7 @@ export const useMessages = () => {
   const [folder, setFolder] = useState<Folder>('inbox')
   const [params, setParams] = useState({ page: 1, limit: 20 })
 
-  const { data, meta, isLoading, isError, post, put, del, invalidate } = useApi<ApiResponse<Message[]>>(
+  const { data, meta, isLoading, isError, post, put, del, invalidate } = useApi<Message[]>(
     queryKeys.messages(folder, params as Record<string, unknown>),
     `/api/v1/messages?folder=${folder}&page=${params.page}&limit=${params.limit}`,
     { enabled: true },
@@ -49,7 +49,7 @@ export const useMessages = () => {
   }
 
   return {
-    messages: data?.data ?? [],
+    messages: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

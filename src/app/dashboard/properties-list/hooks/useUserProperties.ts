@@ -22,9 +22,9 @@ export const useUserProperties = () => {
 
   // Fetch user's own properties via the me endpoint then pass userId param
   const { data: meData } = useApi(['me-id'], '/api/v1/auth/me', { enabled: true, silent: true })
-  const userId = (meData as any)?.data?.id
+  const userId = (meData as { id?: string } | undefined)?.id
 
-  const { data, meta, isLoading, isError, del, invalidate } = useApi<ApiResponse<PropertyListItem[]>>(
+  const { data, meta, isLoading, isError, del, invalidate } = useApi<PropertyListItem[]>(
     queryKeys.userProperties(userId ?? 'me', params as Record<string, unknown>),
     userId ? `/api/v1/properties?userId=${userId}&page=${params.page}&limit=${params.limit}` : '/api/v1/properties?page=1&limit=0',
     { enabled: !!userId },
@@ -36,7 +36,7 @@ export const useUserProperties = () => {
   }
 
   return {
-    properties: data?.data ?? [],
+    properties: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

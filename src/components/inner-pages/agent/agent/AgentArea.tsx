@@ -79,7 +79,7 @@ const AgentArea = () => {
                            )}
                         </div>
                         <div className="text-center pt-30">
-                           <h6 className="name"><Link href="/agent_details" className="stretched-link">{agent.user.name}</Link></h6>
+                           <h6 className="name"><Link href={`/agent/${agent.id}`} className="stretched-link">{agent.user.name}</Link></h6>
                            <div className="designation">{agent.agency?.name ?? 'Agent'}</div>
                         </div>
                      </div>

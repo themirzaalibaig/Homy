@@ -17,7 +17,7 @@ const footer_data: DataType[] = [
       page: "home_1",
       widget_class: "xs-mt-50",
       widget_title: "Links",
-      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about_us_01", link_title: "About Company" }, { link: "/blog_01", link_title: "Blog" }, { link: "/blog_02", link_title: "Explore Careers" }, { link: "/pricing_02", link_title: "Pricing" }, { link: "/dashboard/dashboard-index", link_title: "Dashboard" },]
+      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about", link_title: "About Company" }, { link: "/blog", link_title: "Blog" }, { link: "/contact", link_title: "Contact" }, { link: "/pricing", link_title: "Pricing" }, { link: "/dashboard/dashboard-index", link_title: "Dashboard" },]
    },
    {
       id: 2,
@@ -31,7 +31,7 @@ const footer_data: DataType[] = [
       widget_class: "xs-mt-30",
       page: "home_1",
       widget_title: "New Listing",
-      footer_link: [{ link: "/listing_01", link_title: "​Buy Apartments" }, { link: "/listing_02", link_title: "Buy Condos" }, { link: "listing_03", link_title: "Rent Houses" }, { link: "listing_04", link_title: "Rent Industrial" }, { link: "/listing_05", link_title: "Buy Villas" }, { link: "/listing_06", link_title: "Rent Office" },]
+      footer_link: [{ link: "/listings", link_title: "All listings" }, { link: "/agency", link_title: "Agencies" }, { link: "/agent", link_title: "Agents" }, { link: "/compare", link_title: "Compare" }, { link: "/faq", link_title: "FAQ" }, { link: "/contact", link_title: "Contact" },]
    },
 
    // home two
@@ -40,7 +40,7 @@ const footer_data: DataType[] = [
       id: 1,
       page: "home_3",
       widget_title: "Links",
-      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about_us_01", link_title: "About Company" }, { link: "/blog_01", link_title: "Blog" }, { link: "/blog_02", link_title: "Explore Careers" }, { link: "/pricing_02", link_title: "Pricing" }, { link: "/dashboard/dashboard-index", link_title: "Dashboard" },]
+      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about", link_title: "About Company" }, { link: "/blog", link_title: "Blog" }, { link: "/contact", link_title: "Contact" }, { link: "/pricing", link_title: "Pricing" }, { link: "/dashboard/dashboard-index", link_title: "Dashboard" },]
    },
    {
       id: 2,
@@ -53,7 +53,7 @@ const footer_data: DataType[] = [
       id: 3,
       page: "home_3",
       widget_title: "New Listing",
-      footer_link: [{ link: "/listing_01", link_title: "​Buy Apartments" }, { link: "/listing_02", link_title: "Buy Condos" }, { link: "listing_03", link_title: "Rent Houses" }, { link: "listing_04", link_title: "Rent Industrial" }, { link: "/listing_05", link_title: "Buy Villas" }, { link: "/listing_06", link_title: "Rent Office" },]
+      footer_link: [{ link: "/listings", link_title: "All listings" }, { link: "/agency", link_title: "Agencies" }, { link: "/agent", link_title: "Agents" }, { link: "/compare", link_title: "Compare" }, { link: "/faq", link_title: "FAQ" }, { link: "/contact", link_title: "Contact" },]
    },
 
    // home four
@@ -63,14 +63,14 @@ const footer_data: DataType[] = [
       page: "home_4",
       widget_class: "col-lg-2",
       widget_title: "Links",
-      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about_us_01", link_title: "About Company" }, { link: "/blog_01", link_title: "Blog" },]
+      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about", link_title: "About Company" }, { link: "/blog", link_title: "Blog" },]
    },
    {
       id: 2,
       widget_class: "col-xl-2 col-lg-3",
       page: "home_4",
       widget_title: "New Listing",
-      footer_link: [{ link: "/listing_01", link_title: "​Buy Apartments" }, { link: "/listing_02", link_title: "Buy Condos" }, { link: "listing_03", link_title: "Rent Houses" }, { link: "listing_04", link_title: "Rent Industrial" }, { link: "/listing_05", link_title: "Buy Villas" }, { link: "/listing_06", link_title: "Rent Office" },]
+      footer_link: [{ link: "/listings", link_title: "All listings" }, { link: "/agency", link_title: "Agencies" }, { link: "/agent", link_title: "Agents" }, { link: "/compare", link_title: "Compare" }, { link: "/faq", link_title: "FAQ" }, { link: "/contact", link_title: "Contact" },]
    },
    {
       id: 3,
@@ -88,7 +88,7 @@ const footer_data: DataType[] = [
       widget_class: "col-lg-3 ms-auto",
       widget_class2: "ps-xl-5",
       widget_title: "Links",
-      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about_us_01", link_title: "About Company" }, { link: "/blog_01", link_title: "Blog" }, { link: "/blog_02", link_title: "Explore Careers" }, { link: "/pricing_02", link_title: "Pricing" }, { link: "/dashboard/dashboard-index", link_title: "Dashboard" },]
+      footer_link: [{ link: "/", link_title: "Home" }, { link: "/dashboard/membership", link_title: "Membership" }, { link: "/about", link_title: "About Company" }, { link: "/blog", link_title: "Blog" }, { link: "/contact", link_title: "Contact" }, { link: "/pricing", link_title: "Pricing" }, { link: "/dashboard/dashboard-index", link_title: "Dashboard" },]
    },
    {
       id: 2,
@@ -102,7 +102,7 @@ const footer_data: DataType[] = [
       widget_class: "col-lg-2",
       page: "home_5",
       widget_title: "New Listing",
-      footer_link: [{ link: "/listing_01", link_title: "​Buy Apartments" }, { link: "/listing_02", link_title: "Buy Condos" }, { link: "listing_03", link_title: "Rent Houses" }, { link: "listing_04", link_title: "Rent Industrial" }, { link: "/listing_05", link_title: "Buy Villas" }, { link: "/listing_06", link_title: "Rent Office" },]
+      footer_link: [{ link: "/listings", link_title: "All listings" }, { link: "/agency", link_title: "Agencies" }, { link: "/agent", link_title: "Agents" }, { link: "/compare", link_title: "Compare" }, { link: "/faq", link_title: "FAQ" }, { link: "/contact", link_title: "Contact" },]
    },
 ]
 

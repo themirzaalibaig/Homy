@@ -13,28 +13,28 @@ interface Service {
 }
 
 export const useServices = () => {
-  const { data, isLoading, isError } = useApi<ApiResponse<Service[]>>(
+  const { data, isLoading, isError } = useApi<Service[]>(
     queryKeys.services(),
     '/api/v1/services',
     { enabled: true },
   )
 
   return {
-    services: data?.data ?? [],
+    services: data ?? [],
     isLoading,
     isError,
   }
 }
 
 export const useServiceDetail = (slug: string) => {
-  const { data, isLoading, isError } = useApi<ApiResponse<Service>>(
+  const { data, isLoading, isError } = useApi<Service>(
     queryKeys.service(slug),
     `/api/v1/services/${slug}`,
     { enabled: Boolean(slug) },
   )
 
   return {
-    service: data?.data,
+    service: data,
     isLoading,
     isError,
     notFound: isError,

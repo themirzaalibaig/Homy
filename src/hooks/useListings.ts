@@ -1,5 +1,5 @@
 'use client'
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { useApi } from '@/hooks/useApi'
 import { queryKeys } from '@/hooks/queryKeys'
 import type { ApiResponse, PaginationMeta } from '@/types/api'
@@ -52,23 +52,56 @@ const DEFAULT_PARAMS: ListingParams = {
   sort: 'newest',
 }
 
+function buildPropertiesQueryUrl(params: ListingParams): string {
+  const sp = new URLSearchParams()
+  const q: Record<string, string | number | boolean | undefined> = {
+    page: params.page,
+    limit: params.limit,
+    sort: params.sort,
+    status: params.status,
+    categoryId: params.categoryId,
+    city: params.city,
+    minPrice: params.minPrice,
+    maxPrice: params.maxPrice,
+    bedrooms: params.bedrooms,
+    bathrooms: params.bathrooms,
+    amenities: params.amenities,
+    search: params.search,
+    featured: params.featured,
+    userId: params.userId,
+    type: params.type,
+    minSqft: params.minSqft,
+    maxSqft: params.maxSqft,
+  }
+  Object.entries(q).forEach(([k, v]) => {
+    if (v === undefined || v === '') return
+    sp.set(k, String(v))
+  })
+  const s = sp.toString()
+  return s ? `/api/v1/properties?${s}` : '/api/v1/properties'
+}
+
 export const useListings = (initialParams?: ListingParams) => {
   const [params, setParamsState] = useState<ListingParams>({
     ...DEFAULT_PARAMS,
     ...initialParams,
   })
 
-  const { data, meta, isLoading, isError } = useApi<
-    ApiResponse<PropertyListItem[]>
-  >(queryKeys.properties(params as Record<string, unknown>), '/api/v1/properties', {
+  const listUrl = useMemo(() => buildPropertiesQueryUrl(params), [params])
+
+  const { data, meta, isLoading, isError } = useApi<PropertyListItem[]>(queryKeys.properties(params as Record<string, unknown>), listUrl, {
     queryConfig: {
       // Treat params as part of the query key — React Query re-fetches when params change
     },
-    debounceMs: params.search !== undefined ? 300 : 0,
+    debounceMs: params.search !== undefined && params.search !== '' ? 300 : 0,
   })
 
   const setParams = useCallback((updates: Partial<ListingParams>) => {
-    setParamsState((prev) => ({ ...prev, ...updates, page: 1 }))
+    setParamsState((prev) => {
+      const next = { ...prev, ...updates }
+      if (!('page' in updates)) next.page = 1
+      return next
+    })
   }, [])
 
   const resetParams = useCallback(() => {
@@ -80,7 +113,7 @@ export const useListings = (initialParams?: ListingParams) => {
   }, [])
 
   return {
-    properties: (data?.data ?? []) as PropertyListItem[],
+    properties: (data ?? []) as PropertyListItem[],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

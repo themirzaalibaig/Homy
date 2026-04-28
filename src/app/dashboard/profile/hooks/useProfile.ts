@@ -25,13 +25,13 @@ interface UserProfile {
 export type ProfileFormValues = UpdateProfileInput
 
 export const useProfile = () => {
-  const { data, isLoading, put, isPending, validationErrors, invalidate } = useApi<ApiResponse<UserProfile>>(
+  const { data, isLoading, put, isPending, validationErrors, invalidate } = useApi<UserProfile>(
     queryKeys.me(),
     '/api/v1/auth/me',
     { enabled: true, silent: false },
   )
 
-  const user = data?.data
+  const user = data
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(updateProfileSchema),

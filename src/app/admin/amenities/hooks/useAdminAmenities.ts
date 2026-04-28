@@ -9,7 +9,7 @@ interface Amenity {
 }
 
 export const useAdminAmenities = () => {
-  const { data, isLoading, isError, post, put, del, invalidate } = useApi<{ data: Amenity[] }>(
+  const { data, isLoading, isError, post, put, del, invalidate } = useApi<Amenity[]>(
     queryKeys.amenities(),
     '/api/v1/amenities',
     { enabled: true, silent: true },
@@ -31,7 +31,7 @@ export const useAdminAmenities = () => {
   }
 
   return {
-    amenities: data?.data ?? [],
+    amenities: data ?? [],
     isLoading,
     isError,
     createAmenity,

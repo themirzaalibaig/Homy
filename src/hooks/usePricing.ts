@@ -22,21 +22,21 @@ interface Subscription {
 }
 
 export const usePricing = (isAuthenticated = false) => {
-  const plansApi = useApi<ApiResponse<PricingPlan[]>>(
+  const plansApi = useApi<PricingPlan[]>(
     queryKeys.pricing(),
     '/api/v1/pricing',
     { enabled: true },
   )
 
-  const subscriptionApi = useApi<ApiResponse<Subscription>>(
+  const subscriptionApi = useApi<Subscription>(
     queryKeys.subscription(),
     '/api/v1/subscriptions',
     { enabled: isAuthenticated },
   )
 
   return {
-    plans: plansApi.data?.data ?? [],
-    currentSubscription: subscriptionApi.data?.data,
+    plans: plansApi.data ?? [],
+    currentSubscription: subscriptionApi.data,
     isLoading: plansApi.isLoading,
     isError: plansApi.isError,
   }

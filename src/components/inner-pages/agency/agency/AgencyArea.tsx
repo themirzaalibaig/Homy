@@ -87,7 +87,7 @@ const AgencyArea = () => {
                               <li><span>{agency.rating?.toFixed(1) ?? '—'}</span></li>
                            </ul>
                            <p>{agency.description ?? ''}</p>
-                           <Link href="/agency_details" className="btn-eight w-100 rounded-0 tran3s">View Listing</Link>
+                           <Link href={`/agency/${agency.id}`} className="btn-eight w-100 rounded-0 tran3s">View agency</Link>
                         </div>
                      </div>
                   </div>

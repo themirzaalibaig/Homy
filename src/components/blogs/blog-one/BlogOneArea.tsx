@@ -37,45 +37,49 @@ const BlogOneArea = () => {
                <div className="col-lg-8">
                   <div className="row gx-xxl-5">
                      {posts.length === 0 && <p className="text-center">No blog posts found.</p>}
-                     {posts.map((post) => (
+                     {posts.map((post) => {
+                        const detailHref = `/blog/${post.slug}`
+                        const dateLabel = new Date(post.createdAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short' }).toUpperCase()
+                        const comments = post._count?.comments ?? 0
+                        return (
                         <div key={post.id} className="col-md-6">
                            <article className="blog-meta-two tran3s position-relative z-1 mb-70 lg-mb-40 wow fadeInUp">
                               <figure
                                  className="post-img position-relative m0"
-                                 style={post.featuredImage ? { backgroundImage: `url(${post.featuredImage})` } : undefined}
+                                 style={post.coverImage ? { backgroundImage: `url(${post.coverImage})` } : undefined}
                               >
-                                 <Link href={`/blog_details`} className="date">
-                                    {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short' }).toUpperCase() : ''}
+                                 <Link href={detailHref} className="date">
+                                    {dateLabel}
                                  </Link>
                               </figure>
                               <div className="post-data">
                                  <div className="post-info">
-                                    <Link href="/blog_details">{post.author.name}</Link>
-                                    {' '}{post.commentCount} comments
+                                    <Link href={detailHref}>{post.author.name}</Link>
+                                    {' '}{comments} comments
                                  </div>
                                  <div className="d-flex justify-content-between align-items-sm-center flex-wrap">
-                                    <Link href="/blog_details" className="blog-title"><h4>{post.title}</h4></Link>
-                                    <Link href="/blog_details" className="btn-four"><i className="bi bi-arrow-up-right"></i></Link>
+                                    <Link href={detailHref} className="blog-title"><h4>{post.title}</h4></Link>
+                                    <Link href={detailHref} className="btn-four"><i className="bi bi-arrow-up-right"></i></Link>
                                  </div>
                               </div>
                               <div className="hover-content tran3s">
-                                 <Link href="/blog_details" className="date">
-                                    {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short' }).toUpperCase() : ''}
+                                 <Link href={detailHref} className="date">
+                                    {dateLabel}
                                  </Link>
                                  <div className="post-data">
                                     <div className="post-info">
-                                       <Link href="/blog_details">{post.author.name}</Link>
-                                       {' '}{post.commentCount} comments
+                                       <Link href={detailHref}>{post.author.name}</Link>
+                                       {' '}{comments} comments
                                     </div>
                                     <div className="d-flex justify-content-between align-items-sm-center flex-wrap">
-                                       <Link href="/blog_details" className="blog-title"><h4>{post.title}</h4></Link>
+                                       <Link href={detailHref} className="blog-title"><h4>{post.title}</h4></Link>
                                     </div>
                                  </div>
-                                 <Link href="/blog_details" className="btn-four inverse rounded-circle"><i className="fa-thin fa-arrow-up-right"></i></Link>
+                                 <Link href={detailHref} className="btn-four inverse rounded-circle"><i className="fa-thin fa-arrow-up-right"></i></Link>
                               </div>
                            </article>
                         </div>
-                     ))}
+                     )})}
                   </div>
 
                   <ReactPaginate

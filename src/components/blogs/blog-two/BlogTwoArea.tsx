@@ -36,29 +36,33 @@ const BlogTwoArea = () => {
             <div className="row gx-xl-5">
                <div className="col-lg-8">
                   {posts.length === 0 && <p className="text-center">No blog posts found.</p>}
-                  {posts.map((post) => (
+                  {posts.map((post) => {
+                     const href = `/blog/${post.slug}`
+                     const dateLabel = new Date(post.createdAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short' }).toUpperCase()
+                     const comments = post._count?.comments ?? 0
+                     return (
                      <article key={post.id} className="blog-meta-three mb-70 lg-mb-40 wow fadeInUp">
-                        {post.featuredImage && (
+                        {post.coverImage && (
                            <figure
                               className="post-img position-relative m0"
-                              style={{ backgroundImage: `url(${post.featuredImage})` }}
+                              style={{ backgroundImage: `url(${post.coverImage})` }}
                            >
-                              <Link href="/blog_details" className="stretched-link fw-500 date tran3s">
-                                 {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short' }).toUpperCase() : ''}
+                              <Link href={href} className="stretched-link fw-500 date tran3s">
+                                 {dateLabel}
                               </Link>
                            </figure>
                         )}
                         <div className="post-data">
                            <div className="post-info">
-                              <Link href="/blog_details">{post.author.name}</Link>
-                              {' '}{post.commentCount} comments
+                              <Link href={href}>{post.author.name}</Link>
+                              {' '}{comments} comments
                            </div>
-                           <Link href="/blog_details" className="blog-title d-block"><h4>{post.title}</h4></Link>
+                           <Link href={href} className="blog-title d-block"><h4>{post.title}</h4></Link>
                            <p>{post.excerpt ?? ''}</p>
-                           <Link href="/blog_details" className="btn-eight"><span>Read More</span> <i className="bi bi-arrow-up-right"></i></Link>
+                           <Link href={href} className="btn-eight"><span>Read More</span> <i className="bi bi-arrow-up-right"></i></Link>
                         </div>
                      </article>
-                  ))}
+                  )})}
 
                   <ReactPaginate
                      breakLabel="..."

@@ -3,11 +3,11 @@ import ListingDetailsOneArea from "./ListingDetailsOneArea"
 import FancyBanner from "@/components/common/FancyBanner"
 import FooterFour from "@/layouts/footers/FooterFour"
 
-const ListingDetailsOne = () => {
+const ListingDetailsOne = ({ slug }: { slug?: string }) => {
   return (
     <>
       <HeaderOne style={true} />
-      <ListingDetailsOneArea />
+      <ListingDetailsOneArea slug={slug} />
       <FancyBanner />
       <FooterFour />
     </>

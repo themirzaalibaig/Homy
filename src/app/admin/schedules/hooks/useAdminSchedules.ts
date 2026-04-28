@@ -24,14 +24,14 @@ export const useAdminSchedules = () => {
     (params.date ? `&date=${params.date}` : '') +
     (params.propertyId ? `&propertyId=${params.propertyId}` : '')
 
-  const { data, meta, isLoading, isError } = useApi<ApiResponse<AdminSchedule[]>>(
+  const { data, meta, isLoading, isError } = useApi<AdminSchedule[]>(
     queryKeys.adminSchedules(params as Record<string, unknown>),
     url,
     { enabled: true, silent: true },
   )
 
   return {
-    schedules: data?.data ?? [],
+    schedules: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

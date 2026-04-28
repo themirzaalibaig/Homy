@@ -16,7 +16,7 @@ const DropdownSeven = () => {
    };
 
    const searchHandler = () => {
-      window.location.href = '/listing_01';
+      window.location.href = '/listings';
    };
 
    return (

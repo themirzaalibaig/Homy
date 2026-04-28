@@ -12,14 +12,14 @@ interface AdminStats {
 }
 
 export const useAdminStats = () => {
-  const { data, isLoading, isError } = useApi<{ data: AdminStats }>(
+  const { data, isLoading, isError } = useApi<AdminStats>(
     queryKeys.adminStats(),
     '/api/v1/admin/stats',
     { enabled: true, silent: true },
   )
 
   return {
-    stats: data?.data,
+    stats: data,
     isLoading,
     isError,
   }

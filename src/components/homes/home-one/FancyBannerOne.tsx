@@ -14,7 +14,7 @@ const FancyBannerOne = ({ style }: any) => {
                      <h3 className="text-white">Exclusive <span>Monthly {style ? "" : <Image src={titleShape} alt="" className="lazy-img" />}</span>Deal for you.</h3>
                      <p className="fs-24 text-white pe-xl-5 me-xxl-5">Don&apos;t miss out on this personalized monthly exclusive offer for you.</p>
                   </div>
-                  <Link href="/listing_details_02" className="btn-six">More Details</Link>
+                  <Link href="/listings" className="btn-six">More Details</Link>
                </div>
 
                <div className={`col-lg-6 wow fadeInRight ${style ? "ms-auto" : ""}`}>
@@ -53,8 +53,8 @@ const FancyBannerOne = ({ style }: any) => {
                      </div>
 
                      <div className="button-group gutter d-flex justify-content-between align-items-center">
-                        <Link href="/listing_details_02" className="btn-three"><span>Check Full Details</span></Link>
-                        <Link href="/listing_details_02" className="btn-four rounded-circle"><i className="bi bi-arrow-up-right"></i></Link>
+                        <Link href="/listings" className="btn-three"><span>Check Full Details</span></Link>
+                        <Link href="/listings" className="btn-four rounded-circle"><i className="bi bi-arrow-up-right"></i></Link>
                      </div>
                   </div>
                </div>

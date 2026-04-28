@@ -9,12 +9,12 @@ interface BlogPostListItem {
   slug: string
   title: string
   excerpt: string | null
-  featuredImage: string | null
-  publishedAt: string | null
+  coverImage: string | null
+  createdAt: string
   author: { id: string; name: string; avatar: string | null }
-  categories: Array<{ id: string; name: string; slug: string }>
+  category: { id: string; name: string; slug: string } | null
   tags: Array<{ tag: { id: string; name: string; slug: string } }>
-  commentCount: number
+  _count?: { comments: number }
 }
 
 interface BlogCategory {

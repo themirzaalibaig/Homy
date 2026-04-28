@@ -40,11 +40,11 @@ const FavouriteArea = () => {
                         </div>
                      </div>
                      <div className="property-info p-25">
-                        <Link href="/listing_details_01" className="title tran3s">{item.property.title}</Link>
+                        <Link href={`/listings/${item.property.slug}`} className="title tran3s">{item.property.title}</Link>
                         <div className="address">{item.property.address ?? item.property.city}</div>
                         <div className="pl-footer top-border d-flex align-items-center justify-content-between">
                            <strong className="price fw-500 color-dark">${item.property.price.toLocaleString()}</strong>
-                           <Link href="/listing_details_01" className="btn-four rounded-circle">
+                           <Link href={`/listings/${item.property.slug}`} className="btn-four rounded-circle">
                               <i className="bi bi-arrow-up-right"></i>
                            </Link>
                         </div>

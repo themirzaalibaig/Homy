@@ -55,28 +55,32 @@ const BlogThreeArea = () => {
 
             <div className="row isotop-gallery-2-wrapper pt-60 lg-pt-40">
                {posts.length === 0 && <p className="col-12 text-center">No blog posts found.</p>}
-               {posts.map((post) => (
+               {posts.map((post) => {
+                  const href = `/blog/${post.slug}`
+                  const dateLabel = new Date(post.createdAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short' }).toUpperCase()
+                  const comments = post._count?.comments ?? 0
+                  return (
                   <div key={post.id} className="col-lg-6">
                      <div className="isotop-item">
                         <article className="blog-meta-one mb-70 lg-mb-40">
                            <figure
                               className="post-img border-25 position-relative m0"
-                              style={post.featuredImage ? { backgroundImage: `url(${post.featuredImage})` } : undefined}
+                              style={post.coverImage ? { backgroundImage: `url(${post.coverImage})` } : undefined}
                            >
-                              <Link href="/blog_details" className="stretched-link date tran3s">
-                                 {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short' }).toUpperCase() : ''}
+                              <Link href={href} className="stretched-link date tran3s">
+                                 {dateLabel}
                               </Link>
                            </figure>
                            <div className="post-data">
                               <div className="post-info">
-                                 <Link href="/blog_details">{post.author.name}</Link>
-                                 {' '}{post.commentCount} comments
+                                 <Link href={href}>{post.author.name}</Link>
+                                 {' '}{comments} comments
                               </div>
                               <div className="d-flex justify-content-between align-items-sm-center flex-wrap">
-                                 <Link href="/blog_details" className="blog-title">
+                                 <Link href={href} className="blog-title">
                                     <h4>{post.title}</h4>
                                  </Link>
-                                 <Link href="/blog_details" className="read-btn rounded-circle d-flex align-items-center justify-content-center tran3s">
+                                 <Link href={href} className="read-btn rounded-circle d-flex align-items-center justify-content-center tran3s">
                                     <i className="bi bi-arrow-up-right"></i>
                                  </Link>
                               </div>
@@ -84,7 +88,7 @@ const BlogThreeArea = () => {
                         </article>
                      </div>
                   </div>
-               ))}
+               )})}
             </div>
 
             <div className="pt-20 text-center">

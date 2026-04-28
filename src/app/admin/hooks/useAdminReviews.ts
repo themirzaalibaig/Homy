@@ -17,7 +17,7 @@ interface AdminReview {
 export const useAdminReviews = () => {
   const [params, setParams] = useState({ page: 1, limit: 20 })
 
-  const { data, meta, isLoading, isError, del, invalidate } = useApi<ApiResponse<AdminReview[]>>(
+  const { data, meta, isLoading, isError, del, invalidate } = useApi<AdminReview[]>(
     queryKeys.adminReviews(params as Record<string, unknown>),
     `/api/v1/admin/reviews?page=${params.page}&limit=${params.limit}`,
     { enabled: true, silent: true },
@@ -29,7 +29,7 @@ export const useAdminReviews = () => {
   }
 
   return {
-    reviews: data?.data ?? [],
+    reviews: data ?? [],
     pagination: meta?.pagination as PaginationMeta | undefined,
     isLoading,
     isError,

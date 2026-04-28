@@ -49,7 +49,7 @@ const PropertyTableBody = () => {
                         </div>
                      )}
                      <div className="ps-lg-4 md-pt-10">
-                        <Link href={`/listing_details_01`} className="property-name tran3s color-dark fw-500 fs-20 stretched-link">{item.title}</Link>
+                        <Link href={`/listings/${item.slug}`} className="property-name tran3s color-dark fw-500 fs-20 stretched-link">{item.title}</Link>
                         <div className="address">{item.address ?? item.city}</div>
                         <strong className="price color-dark">${item.price.toLocaleString()}</strong>
                      </div>
@@ -68,7 +68,7 @@ const PropertyTableBody = () => {
                         <span></span>
                      </button>
                      <ul className="dropdown-menu dropdown-menu-end">
-                        <li><Link className="dropdown-item" href={`/listing_details_01`}><Image src={icon_1} alt="" className="lazy-img" /> View</Link></li>
+                        <li><Link className="dropdown-item" href={`/listings/${item.slug}`}><Image src={icon_1} alt="" className="lazy-img" /> View</Link></li>
                         <li><Link className="dropdown-item" href="#"><Image src={icon_2} alt="" className="lazy-img" /> Share</Link></li>
                         <li><Link className="dropdown-item" href={`/dashboard/add-property`}><Image src={icon_3} alt="" className="lazy-img" /> Edit</Link></li>
                         <li>

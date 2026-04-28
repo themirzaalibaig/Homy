@@ -14,14 +14,14 @@ interface PropertyReview {
 }
 
 export const useReviews = () => {
-  const { data, isLoading, isError } = useApi<ApiResponse<PropertyReview[]>>(
+  const { data, isLoading, isError } = useApi<PropertyReview[]>(
     ['dashboard', 'my-reviews'],
     '/api/v1/properties/my/reviews',
     { enabled: true },
   )
 
   return {
-    reviews: data?.data ?? [],
+    reviews: data ?? [],
     isLoading,
     isError,
   }

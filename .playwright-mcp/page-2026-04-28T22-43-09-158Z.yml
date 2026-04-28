@@ -1,0 +1,260 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e6]:
+        - link [ref=e8] [cursor=pointer]:
+          - /url: /
+        - list [ref=e10]:
+          - listitem [ref=e11]:
+            - link " Login" [ref=e12] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e13]: 
+              - text: Login
+          - listitem [ref=e14]:
+            - link "Add Listing " [ref=e15] [cursor=pointer]:
+              - /url: /dashboard/add-property
+              - generic [ref=e16]: Add Listing
+              - generic [ref=e17]: 
+        - navigation [ref=e18]:
+          - list [ref=e20]:
+            - listitem [ref=e21]:
+              - link "Dashboard" [ref=e22] [cursor=pointer]:
+                - /url: /dashboard/dashboard-index
+            - listitem [ref=e23]:
+              - link "Home" [ref=e24] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e25]:
+              - link "Listings" [ref=e26] [cursor=pointer]:
+                - /url: /listings
+            - listitem [ref=e27]:
+              - link "Discover " [ref=e28] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e29]:
+              - link "Blog" [ref=e30] [cursor=pointer]:
+                - /url: /blog
+    - generic [ref=e33]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - text: Showing
+            - generic [ref=e38]: 0–0
+            - text: of 0 results
+          - generic [ref=e39]:
+            - generic [ref=e40]:
+              - generic [ref=e41]: "Short by:"
+              - button "Newest" [ref=e42] [cursor=pointer]:
+                - text: Newest
+                - menubar:
+                  - menuitem "Newest"
+                  - menuitem "Best Seller"
+                  - menuitem "Best Match"
+                  - menuitem "Price Low"
+                  - menuitem "Price High"
+            - generic "List layout" [ref=e43]:
+              - generic [ref=e44]: 
+        - paragraph [ref=e47]: No properties found. Try adjusting your filters.
+      - generic [ref=e52]:
+        - generic [ref=e54]:
+          - generic [ref=e55]: I’m looking to...
+          - button "Buy Apartments" [ref=e56] [cursor=pointer]:
+            - text: Buy Apartments
+            - menubar:
+              - menuitem "Buy Apartments"
+              - menuitem "Rent Condos"
+              - menuitem "Sell Houses"
+              - menuitem "Rent Industrial"
+              - menuitem "Sell Villas"
+        - generic [ref=e58]:
+          - generic [ref=e59]: Keyword
+          - textbox "buy, home, loft, apartment" [ref=e60]
+        - generic [ref=e62]:
+          - generic [ref=e63]: Location
+          - button "Washington DC " [ref=e64] [cursor=pointer]:
+            - text: Washington DC
+            - menubar:
+              - menuitem "Washington DC"
+              - menuitem "Acapulco, Mexico"
+              - menuitem "Berlin, Germany"
+              - menuitem "Cannes, France"
+              - menuitem "Delhi, India"
+              - menuitem "Giza, Egypt"
+              - menuitem "Havana, Cuba"
+            - text: 
+        - generic [ref=e66]:
+          - generic [ref=e67]: Bedroom
+          - button "1" [ref=e68] [cursor=pointer]:
+            - text: "1"
+            - menubar:
+              - menuitem "1"
+              - menuitem "2"
+              - menuitem "3"
+              - menuitem "4"
+        - generic [ref=e70]:
+          - generic [ref=e71]: Bath
+          - button "1" [ref=e72] [cursor=pointer]:
+            - text: "1"
+            - menubar:
+              - menuitem "1"
+              - menuitem "2"
+              - menuitem "3"
+              - menuitem "4"
+        - generic [ref=e73]:
+          - heading "Amenities" [level=6] [ref=e74]
+          - list [ref=e75]:
+            - listitem [ref=e76]:
+              - checkbox [ref=e77] [cursor=pointer]
+              - generic [ref=e78]: A/C & Heating
+            - listitem [ref=e79]:
+              - checkbox [ref=e80] [cursor=pointer]
+              - generic [ref=e81]: Garages
+            - listitem [ref=e82]:
+              - checkbox [ref=e83] [cursor=pointer]
+              - generic [ref=e84]: Garden
+            - listitem [ref=e85]:
+              - checkbox [ref=e86] [cursor=pointer]
+              - generic [ref=e87]: Disabled Access
+            - listitem [ref=e88]:
+              - checkbox [ref=e89] [cursor=pointer]
+              - generic [ref=e90]: Swimming Pool
+            - listitem [ref=e91]:
+              - checkbox [ref=e92] [cursor=pointer]
+              - generic [ref=e93]: Parking
+            - listitem [ref=e94]:
+              - checkbox [ref=e95] [cursor=pointer]
+              - generic [ref=e96]: Wifi
+            - listitem [ref=e97]:
+              - checkbox [ref=e98] [cursor=pointer]
+              - generic [ref=e99]: Pet Friendly
+            - listitem [ref=e100]:
+              - checkbox [ref=e101] [cursor=pointer]
+              - generic [ref=e102]: Ceiling Height
+            - listitem [ref=e103]:
+              - checkbox [ref=e104] [cursor=pointer]
+              - generic [ref=e105]: Fireplace
+            - listitem [ref=e106]:
+              - checkbox [ref=e107] [cursor=pointer]
+              - generic [ref=e108]: Play Ground
+            - listitem [ref=e109]:
+              - checkbox [ref=e110] [cursor=pointer]
+              - generic [ref=e111]: Elevator
+        - generic [ref=e112]:
+          - heading "Price range" [level=6] [ref=e113]
+          - generic [ref=e115]:
+            - spinbutton [ref=e117]: "0"
+            - spinbutton [ref=e120]: "5000000"
+            - generic [ref=e121]: USD
+          - generic [ref=e122]:
+            - slider "Accessibility label" [ref=e123]
+            - slider "Accessibility label" [ref=e124]
+        - generic [ref=e125]:
+          - heading "SQFT" [level=6] [ref=e126]
+          - generic [ref=e127]:
+            - textbox "Min" [ref=e128]
+            - textbox "Max" [ref=e130]
+        - button " Search" [ref=e132] [cursor=pointer]:
+          - generic [ref=e133]: 
+          - generic [ref=e134]: Search
+        - generic [ref=e136]:
+          - generic [ref=e137] [cursor=pointer]:
+            - generic [ref=e138]: 
+            - generic [ref=e139]: Reset Filter
+          - link " Save Search" [ref=e140] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e141]: 
+            - generic [ref=e142]: Save Search
+    - generic [ref=e145]:
+      - heading "Start your Journey As a Retailer." [level=3] [ref=e148]:
+        - text: Start your
+        - generic [ref=e149]: Journey
+        - text: As a Retailer.
+      - generic [ref=e151]:
+        - generic [ref=e152]:
+          - textbox "Email address" [ref=e153]
+          - button "Get Started" [ref=e154] [cursor=pointer]
+        - generic [ref=e155]:
+          - text: Already a Agent?
+          - link "Sign in." [ref=e156] [cursor=pointer]:
+            - /url: "#"
+    - generic [ref=e158]:
+      - generic [ref=e160]:
+        - generic [ref=e162]:
+          - link [ref=e164] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e165]: 11910 Clyde Rapid Suite 210, Willyand, Virginia, United States
+          - link "homyreal@demo.com" [ref=e166] [cursor=pointer]:
+            - /url: "#"
+          - list [ref=e167]:
+            - listitem [ref=e168]:
+              - link "" [ref=e169] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=e170]: 
+            - listitem [ref=e171]:
+              - link "" [ref=e172] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=e173]: 
+            - listitem [ref=e174]:
+              - link "" [ref=e175] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=e176]: 
+        - generic [ref=e178]:
+          - heading "Links" [level=5] [ref=e179]
+          - list [ref=e180]:
+            - listitem [ref=e181]:
+              - link "Home" [ref=e182] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e183]:
+              - link "Membership" [ref=e184] [cursor=pointer]:
+                - /url: /dashboard/membership
+            - listitem [ref=e185]:
+              - link "About Company" [ref=e186] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e187]:
+              - link "Blog" [ref=e188] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e189]:
+              - link "Contact" [ref=e190] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e191]:
+              - link "Pricing" [ref=e192] [cursor=pointer]:
+                - /url: /pricing
+            - listitem [ref=e193]:
+              - link "Dashboard" [ref=e194] [cursor=pointer]:
+                - /url: /dashboard/dashboard-index
+        - generic [ref=e196]:
+          - heading "Legal" [level=5] [ref=e197]
+          - list [ref=e198]:
+            - listitem [ref=e199]:
+              - link "Terms & conditions" [ref=e200] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e201]:
+              - link "Cookie" [ref=e202] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e203]:
+              - link "Privacy policy" [ref=e204] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e205]:
+              - link "Faq’s" [ref=e206] [cursor=pointer]:
+                - /url: /faq
+        - generic [ref=e208]:
+          - heading "New Listing" [level=5] [ref=e209]
+          - list [ref=e210]:
+            - listitem [ref=e211]:
+              - link "All listings" [ref=e212] [cursor=pointer]:
+                - /url: /listings
+            - listitem [ref=e213]:
+              - link "Agencies" [ref=e214] [cursor=pointer]:
+                - /url: /agency
+            - listitem [ref=e215]:
+              - link "Agents" [ref=e216] [cursor=pointer]:
+                - /url: /agent
+            - listitem [ref=e217]:
+              - link "Compare" [ref=e218] [cursor=pointer]:
+                - /url: /compare
+            - listitem [ref=e219]:
+              - link "FAQ" [ref=e220] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e221]:
+              - link "Contact" [ref=e222] [cursor=pointer]:
+                - /url: /contact
+      - paragraph [ref=e224]: Copyright @2024 Homy inc.
+  - alert [ref=e225]

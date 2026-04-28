@@ -1,0 +1,390 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - paragraph [ref=e5]:
+        - text: Browse
+        - link "featured listings" [ref=e6] [cursor=pointer]:
+          - /url: /listings
+        - text: — new homes added weekly.
+      - generic [ref=e9]:
+        - link [ref=e11] [cursor=pointer]:
+          - /url: /
+        - list [ref=e13]:
+          - listitem [ref=e14]:
+            - link " Login" [ref=e15] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e16]: 
+              - text: Login
+          - listitem [ref=e17]:
+            - link "Add Listing " [ref=e18] [cursor=pointer]:
+              - /url: /dashboard/add-property
+              - generic [ref=e19]: Add Listing
+              - generic [ref=e20]: 
+        - navigation [ref=e21]:
+          - list [ref=e23]:
+            - listitem [ref=e24]:
+              - link "Dashboard" [ref=e25] [cursor=pointer]:
+                - /url: /dashboard/dashboard-index
+            - listitem [ref=e26]:
+              - link "Home" [ref=e27] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e28]:
+              - link "Listings" [ref=e29] [cursor=pointer]:
+                - /url: /listings
+            - listitem [ref=e30]:
+              - link "Discover " [ref=e31] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e32]:
+              - link "Blog" [ref=e33] [cursor=pointer]:
+                - /url: /blog
+    - generic [ref=e43]:
+      - generic [ref=e45]:
+        - generic [ref=e46]: I’m looking to...
+        - button "Buy Apartments" [ref=e47] [cursor=pointer]:
+          - text: Buy Apartments
+          - menubar:
+            - menuitem "Buy Apartments"
+            - menuitem "Rent Condos"
+            - menuitem "Sell Houses"
+            - menuitem "Rent Industrial"
+            - menuitem "Sell Villas"
+      - generic [ref=e49]:
+        - generic [ref=e50]: Location
+        - button "Berlin, Germany " [ref=e51] [cursor=pointer]:
+          - text: Berlin, Germany
+          - menubar:
+            - menuitem "Berlin, Germany"
+            - menuitem "Dhanmondi, Dhaka"
+            - menuitem "Acapulco, Mexico"
+            - menuitem "Cannes, France"
+            - menuitem "Delhi, India"
+            - menuitem "Giza, Egypt"
+            - menuitem "Havana, Cuba"
+          - text: 
+      - generic [ref=e53]:
+        - generic [ref=e54]: Price Range
+        - button "$10,000 - $200,000" [ref=e55] [cursor=pointer]:
+          - text: $10,000 - $200,000
+          - menubar:
+            - menuitem "$10,000 - $200,000"
+            - menuitem "$20,000 - $300,000"
+            - menuitem "$30,000 - $400,000"
+      - button "Search" [ref=e58] [cursor=pointer]
+    - generic [ref=e61]:
+      - generic [ref=e63]:
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - heading "Jonathan Harry" [level=6] [ref=e70]
+            - text: Milan, Itlay
+          - blockquote [ref=e72]: Efficient, knowledgeable, & made our home search a smooth experience. Highly recommended agency!
+          - paragraph [ref=e74]:
+            - generic [ref=e75]: 13k rating
+            - text: (4.7 Rating)
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - heading [level=6] [ref=e82]: Sofia Rena
+            - text: New York, USA
+          - blockquote [ref=e84]: Efficient, knowledgeable, & made our home search a smooth experience. Highly recommended agency!
+          - paragraph [ref=e86]:
+            - generic [ref=e87]: 10k rating
+            - text: (4.5 Rating)
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - heading [level=6] [ref=e94]: Rashed Kabir
+            - text: Dhaka, BD
+          - blockquote [ref=e96]: Efficient, knowledgeable, & made our home search a smooth experience. Highly recommended agency!
+          - paragraph [ref=e98]:
+            - generic [ref=e99]: 11k rating
+            - text: (4.8 Rating)
+      - list [ref=e100]:
+        - listitem [ref=e101]:
+          - button "1" [ref=e102] [cursor=pointer]
+        - listitem [ref=e103]:
+          - button "2" [ref=e104] [cursor=pointer]
+        - listitem [ref=e105]:
+          - button "3" [ref=e106] [cursor=pointer]
+    - generic [ref=e115]:
+      - generic [ref=e117] [cursor=pointer]: 
+      - link "More Details" [ref=e118] [cursor=pointer]:
+        - /url: /about_us_01
+        - generic [ref=e119]: More Details
+      - link "Request a Callback " [ref=e120] [cursor=pointer]:
+        - /url: /contact
+        - generic [ref=e121]: Request a Callback
+        - generic [ref=e122]: 
+    - generic [ref=e124]:
+      - generic [ref=e127]:
+        - generic [ref=e132]:
+          - heading [level=5] [ref=e133]: Kelowna
+          - paragraph [ref=e134]: 1,230 Properties
+        - generic [ref=e139]:
+          - heading [level=5] [ref=e140]: California
+          - paragraph [ref=e141]: 1190 Properties
+        - generic [ref=e146]:
+          - heading [level=5] [ref=e147]: New York
+          - paragraph [ref=e148]: 1710 Properties
+        - generic [ref=e152]:
+          - generic [ref=e153]:
+            - heading "Miami" [level=5] [ref=e154]
+            - paragraph [ref=e155]: 670 Properties
+          - link:
+            - /url: /listings
+        - generic [ref=e159]:
+          - generic [ref=e160]:
+            - heading "Dhaka" [level=5] [ref=e161]
+            - paragraph [ref=e162]: 1670 Properties
+          - link:
+            - /url: /listings
+        - generic [ref=e166]:
+          - generic [ref=e167]:
+            - heading "Kelowna" [level=5] [ref=e168]
+            - paragraph [ref=e169]: 1,230 Properties
+          - link:
+            - /url: /listings
+        - generic [ref=e173]:
+          - generic [ref=e174]:
+            - heading "California" [level=5] [ref=e175]
+            - paragraph [ref=e176]: 1190 Properties
+          - link:
+            - /url: /listings
+        - generic [ref=e180]:
+          - generic [ref=e181]:
+            - heading "New York" [level=5] [ref=e182]
+            - paragraph [ref=e183]: 1710 Properties
+          - link:
+            - /url: /listings
+        - generic [ref=e188]:
+          - heading [level=5] [ref=e189]: Miami
+          - paragraph [ref=e190]: 670 Properties
+        - generic [ref=e195]:
+          - heading [level=5] [ref=e196]: Dhaka
+          - paragraph [ref=e197]: 1670 Properties
+        - generic [ref=e202]:
+          - heading [level=5] [ref=e203]: Kelowna
+          - paragraph [ref=e204]: 1,230 Properties
+        - generic [ref=e209]:
+          - heading [level=5] [ref=e210]: California
+          - paragraph [ref=e211]: 1190 Properties
+        - generic [ref=e216]:
+          - heading [level=5] [ref=e217]: New York
+          - paragraph [ref=e218]: 1710 Properties
+        - generic [ref=e223]:
+          - heading [level=5] [ref=e224]: Miami
+          - paragraph [ref=e225]: 670 Properties
+        - generic [ref=e230]:
+          - heading [level=5] [ref=e231]: Dhaka
+          - paragraph [ref=e232]: 1670 Properties
+      - list:
+        - listitem [ref=e233] [cursor=pointer]:
+          - generic [ref=e234]: 
+        - listitem [ref=e235] [cursor=pointer]:
+          - generic [ref=e236]: 
+    - generic [ref=e242]:
+      - link "More Details" [ref=e243] [cursor=pointer]:
+        - /url: /listings
+      - link "" [ref=e244] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e245]: 
+      - link "" [ref=e246] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e247]: 
+      - link "" [ref=e248] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=e249]: 
+      - link "Check Full Details" [ref=e250] [cursor=pointer]:
+        - /url: /listings
+        - generic [ref=e251]: Check Full Details
+      - link "" [ref=e252] [cursor=pointer]:
+        - /url: /listings
+        - generic [ref=e253]: 
+    - generic [ref=e256]:
+      - generic [ref=e258]:
+        - generic [ref=e260]:
+          - generic [ref=e266]:
+            - heading [level=6] [ref=e267]: Chris Matial
+            - link [ref=e268] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Retailer
+          - generic [ref=e274]:
+            - heading [level=6] [ref=e275]: Jubayer Al Hasan
+            - link [ref=e276] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Marketing Expert
+          - generic [ref=e282]:
+            - heading [level=6] [ref=e283]: Jannatul Ferdaus
+            - link [ref=e284] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Broker
+          - generic [ref=e290]:
+            - heading [level=6] [ref=e291]: Chris Matial
+            - link [ref=e292] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Broker
+          - generic [ref=e298]:
+            - heading "Mark Filo" [level=6] [ref=e299]
+            - link "CEO & Founder" [ref=e300] [cursor=pointer]:
+              - /url: /agent_details
+          - generic [ref=e306]:
+            - heading "Chris Matial" [level=6] [ref=e307]
+            - link "Retailer" [ref=e308] [cursor=pointer]:
+              - /url: /agent_details
+          - generic [ref=e314]:
+            - heading "Jubayer Al Hasan" [level=6] [ref=e315]
+            - link "Marketing Expert" [ref=e316] [cursor=pointer]:
+              - /url: /agent_details
+          - generic [ref=e322]:
+            - heading "Jannatul Ferdaus" [level=6] [ref=e323]
+            - link "Broker" [ref=e324] [cursor=pointer]:
+              - /url: /agent_details
+          - generic [ref=e330]:
+            - heading [level=6] [ref=e331]: Chris Matial
+            - link [ref=e332] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Broker
+          - generic [ref=e338]:
+            - heading [level=6] [ref=e339]: Mark Filo
+            - link [ref=e340] [cursor=pointer]:
+              - /url: /agent_details
+              - text: CEO & Founder
+          - generic [ref=e346]:
+            - heading [level=6] [ref=e347]: Chris Matial
+            - link [ref=e348] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Retailer
+          - generic [ref=e354]:
+            - heading [level=6] [ref=e355]: Jubayer Al Hasan
+            - link [ref=e356] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Marketing Expert
+          - generic [ref=e362]:
+            - heading [level=6] [ref=e363]: Jannatul Ferdaus
+            - link [ref=e364] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Broker
+          - generic [ref=e370]:
+            - heading [level=6] [ref=e371]: Chris Matial
+            - link [ref=e372] [cursor=pointer]:
+              - /url: /agent_details
+              - text: Broker
+        - list [ref=e373]:
+          - listitem [ref=e374]:
+            - button "1" [ref=e375] [cursor=pointer]
+          - listitem [ref=e376]:
+            - button "2" [ref=e377] [cursor=pointer]
+          - listitem [ref=e378]:
+            - button "3" [ref=e379] [cursor=pointer]
+      - link "Meet Entire Team" [ref=e381] [cursor=pointer]:
+        - /url: agent
+    - generic [ref=e385]:
+      - textbox "Your Email Address..." [ref=e386]
+      - button "Find out" [ref=e387] [cursor=pointer]
+    - generic [ref=e393]:
+      - heading "We’r here to help you get your dream home" [level=3] [ref=e394]:
+        - text: We’r here to help
+        - text: you get your
+        - generic [ref=e395]: dream home
+      - paragraph [ref=e396]: It’s easy to start with us with these simple steps
+    - generic [ref=e405]:
+      - heading "Start your Journey As a Retailer." [level=3] [ref=e408]:
+        - text: Start your
+        - generic [ref=e409]: Journey
+        - text: As a Retailer.
+      - generic [ref=e411]:
+        - generic [ref=e412]:
+          - textbox "Email address" [ref=e413]
+          - button "Get Started" [ref=e414] [cursor=pointer]
+        - generic [ref=e415]:
+          - text: Already a Agent?
+          - link "Sign in." [ref=e416] [cursor=pointer]:
+            - /url: "#"
+    - generic [ref=e420]:
+      - heading "Any Inquiry? Feel free To contact Us." [level=2] [ref=e422]:
+        - text: Any Inquiry?
+        - generic [ref=e423]: Feel free
+        - text: To contact Us.
+      - link "SEND MESSAGE" [ref=e424] [cursor=pointer]:
+        - /url: /contact
+    - generic [ref=e428]:
+      - generic [ref=e431]:
+        - link [ref=e433] [cursor=pointer]:
+          - /url: /
+        - paragraph [ref=e434]: 11910 Clyde Rapid Suite 70, Willyand, Virginia, United States
+        - heading "CONTACT" [level=6] [ref=e435]
+        - link "homyreal@demo.com" [ref=e436] [cursor=pointer]:
+          - /url: "#"
+        - list [ref=e437]:
+          - listitem [ref=e438]:
+            - link "" [ref=e439] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e440]: 
+          - listitem [ref=e441]:
+            - link "" [ref=e442] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e443]: 
+          - listitem [ref=e444]:
+            - link "" [ref=e445] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e446]: 
+      - generic [ref=e448]:
+        - generic [ref=e449]:
+          - heading "Links" [level=5] [ref=e450]
+          - list [ref=e451]:
+            - listitem [ref=e452]:
+              - link "Home" [ref=e453] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e454]:
+              - link "Membership" [ref=e455] [cursor=pointer]:
+                - /url: /dashboard/membership
+            - listitem [ref=e456]:
+              - link "About Company" [ref=e457] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e458]:
+              - link "Blog" [ref=e459] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e460]:
+              - link "Contact" [ref=e461] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e462]:
+              - link "Pricing" [ref=e463] [cursor=pointer]:
+                - /url: /pricing
+            - listitem [ref=e464]:
+              - link "Dashboard" [ref=e465] [cursor=pointer]:
+                - /url: /dashboard/dashboard-index
+        - generic [ref=e466]:
+          - heading "Legal" [level=5] [ref=e467]
+          - list [ref=e468]:
+            - listitem [ref=e469]:
+              - link "Terms & conditions" [ref=e470] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e471]:
+              - link "Cookie" [ref=e472] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e473]:
+              - link "Privacy policy" [ref=e474] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e475]:
+              - link "Faq’s" [ref=e476] [cursor=pointer]:
+                - /url: /faq
+        - generic [ref=e477]:
+          - heading "New Listing" [level=5] [ref=e478]
+          - list [ref=e479]:
+            - listitem [ref=e480]:
+              - link "All listings" [ref=e481] [cursor=pointer]:
+                - /url: /listings
+            - listitem [ref=e482]:
+              - link "Agencies" [ref=e483] [cursor=pointer]:
+                - /url: /agency
+            - listitem [ref=e484]:
+              - link "Agents" [ref=e485] [cursor=pointer]:
+                - /url: /agent
+            - listitem [ref=e486]:
+              - link "Compare" [ref=e487] [cursor=pointer]:
+                - /url: /compare
+            - listitem [ref=e488]:
+              - link "FAQ" [ref=e489] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e490]:
+              - link "Contact" [ref=e491] [cursor=pointer]:
+                - /url: /contact
+    - text: 
+  - alert [ref=e492]

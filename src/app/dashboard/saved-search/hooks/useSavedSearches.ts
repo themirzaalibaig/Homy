@@ -11,7 +11,7 @@ interface SavedSearch {
 }
 
 export const useSavedSearches = () => {
-  const { data, isLoading, isError, del, invalidate } = useApi<ApiResponse<SavedSearch[]>>(
+  const { data, isLoading, isError, del, invalidate } = useApi<SavedSearch[]>(
     queryKeys.savedSearches(),
     '/api/v1/saved-searches',
     { enabled: true },
@@ -23,7 +23,7 @@ export const useSavedSearches = () => {
   }
 
   return {
-    savedSearches: data?.data ?? [],
+    savedSearches: data ?? [],
     isLoading,
     isError,
     deleteSavedSearch,
